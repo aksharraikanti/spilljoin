@@ -45,6 +45,12 @@
   executes this entry point.
 - Architecture and benchmark protocol document costs, atomicity, memory and
   measurement limits. No measured benchmark results or release are claimed.
-- Remaining: scratch-read byte accounting, representative streaming benchmark
-  workloads, retained raw measurements with interpretation, final release
+- Logical scratch-read accounting covers partial build checks, repartition reads,
+  fallback build scans and repeated probe scans. Exact-byte tests cover Unicode,
+  quoted multiline fields, both build choices, forced and automatic hot-key spill,
+  in-memory zero reads and cleanup without publishing metrics after a read error.
+  Counters describe bytes delivered to CSV parsing, excluding buffer read-ahead
+  and physical disk traffic.
+- Remaining: representative streaming benchmark workloads, retained raw
+  measurements with interpretation, final release
   evidence review and controller validation/tagging of v1.0.0.

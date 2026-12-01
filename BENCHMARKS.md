@@ -37,9 +37,14 @@ compare median and range across fresh workers. Forced and memory runs are
 comparable for the same N. Skew runs do more output work and should not be
 interpreted as an equivalent throughput comparison.
 
-scratch_written_bytes is cumulative encoded scratch output, not physical disk
-I/O. probe_passes indicates repeated scans but is not a read-byte count. Do not
-claim physical I/O measurements from these fields.
+scratch_written_bytes is cumulative encoded scratch output. scratch_read_bytes
+counts UTF-8 bytes in text lines delivered to the scratch CSV parser, including
+partial build checks, repartition reads and repeated fallback probe scans.
+It preserves CSV quoting, multibyte characters and line endings, but excludes
+buffer read-ahead, original inputs and joined output. Counting re-encodes each
+consumed line, so elapsed time includes this instrumentation cost. Neither field
+measures physical disk I/O or filesystem cache traffic. probe_passes is a scan
+counter, including empty scans; use scratch_read_bytes to quantify logical reads.
 
 ## Release evidence still required
 
@@ -49,7 +54,7 @@ demo tests verify correctness and report shape; they do not establish performanc
 Before release, collect and retain raw results on a documented machine and
 filesystem, record the source commit, CPU, RAM, Python version, command, budgets,
 input sizes, output counts and cache conditions, and explain the measurements.
-Add logical scratch-read byte accounting or separately measured scratch reads
-with precise semantics. Include larger streaming workloads beyond this small
+Retain both logical scratch byte counters with the raw measurements and their
+semantics above. Include larger streaming workloads beyond this small
 demo and show the effect of the build budget on RSS, scratch traffic and time.
 Publish results and limitations without a machine-independent speed claim.

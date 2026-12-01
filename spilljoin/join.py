@@ -1,6 +1,6 @@
 """Streaming CSV inner equijoin with budget-triggered hash partitioning."""
 
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import csv
 from dataclasses import asdict, dataclass
 import hashlib
@@ -22,6 +22,7 @@ class JoinMetrics:
     build_side: str = ''
     spilled: bool = False
     scratch_written_bytes: int = 0
+    scratch_read_bytes: int = 0
     repartition_passes: int = 0
     fallback_partitions: int = 0
     probe_passes: int = 0
@@ -103,14 +104,26 @@ class ScratchSpace:
         return paths
 
 
+@contextmanager
+def _scratch_reader(path, metrics):
+    # Count encoded bytes in text lines delivered to CSV, including partial scans.
+    # TextIO buffering and filesystem cache traffic are deliberately excluded.
+    with path.open(encoding='utf-8', newline='') as stream:
+        def counted_lines():
+            for line in stream:
+                metrics.scratch_read_bytes += len(line.encode('utf-8'))
+                yield line
+        yield csv.reader(counted_lines(), strict=True)
+
+
 def _partition_file(scratch, path, key, side, depth):
-    with path.open(encoding='utf-8', newline='') as stream:
-        return scratch.partition(csv.reader(stream, strict=True), key, side, depth)
+    with _scratch_reader(path, scratch.metrics) as rows:
+        return scratch.partition(rows, key, side, depth)
 
 
-def _probe_file(writer, path, key, index, build_is_left):
-    with path.open(encoding='utf-8', newline='') as stream:
-        return _probe(writer, csv.reader(stream, strict=True), key, index, build_is_left)
+def _probe_file(writer, path, key, index, build_is_left, metrics):
+    with _scratch_reader(path, metrics) as rows:
+        return _probe(writer, rows, key, index, build_is_left)
 
 
 def _chunk_join(writer, build_path, probe_path, build_key, probe_key,
@@ -120,14 +133,14 @@ def _chunk_join(writer, build_path, probe_path, build_key, probe_key,
     count = 0
     index = {}
     retained = 0
-    with build_path.open(encoding='utf-8', newline='') as stream:
-        for row in csv.reader(stream, strict=True):
+    with _scratch_reader(build_path, metrics) as rows:
+        for row in rows:
             size = _row_size(row)
             if size > build_limit:
                 raise JoinError('single build row exceeds the build limit')
             if retained + size > build_limit:
                 metrics.probe_passes += 1
-                count += _probe_file(writer, probe_path, probe_key, index, build_is_left)
+                count += _probe_file(writer, probe_path, probe_key, index, build_is_left, metrics)
                 index.clear()
                 retained = 0
             index.setdefault(row[build_key], []).append(row)
@@ -135,7 +148,7 @@ def _chunk_join(writer, build_path, probe_path, build_key, probe_key,
             metrics.retained_peak_bytes = max(metrics.retained_peak_bytes, retained)
     if index:
         metrics.probe_passes += 1
-        count += _probe_file(writer, probe_path, probe_key, index, build_is_left)
+        count += _probe_file(writer, probe_path, probe_key, index, build_is_left, metrics)
     return count
 
 
@@ -145,8 +158,8 @@ def _join_partition(writer, scratch, build_path, probe_path, build_key, probe_ke
     index = {}
     retained = 0
     oversized = False
-    with build_path.open(encoding='utf-8', newline='') as stream:
-        for row in csv.reader(stream, strict=True):
+    with _scratch_reader(build_path, metrics) as rows:
+        for row in rows:
             size = _row_size(row)
             if size > build_limit:
                 raise JoinError('single build row exceeds the build limit')
@@ -158,7 +171,7 @@ def _join_partition(writer, scratch, build_path, probe_path, build_key, probe_ke
             metrics.retained_peak_bytes = max(metrics.retained_peak_bytes, retained)
     if not oversized:
         metrics.probe_passes += 1
-        return _probe_file(writer, probe_path, probe_key, index, build_is_left)
+        return _probe_file(writer, probe_path, probe_key, index, build_is_left, metrics)
     index.clear()
     if depth == MAX_REPARTITION_DEPTH:
         return _chunk_join(writer, build_path, probe_path, build_key, probe_key,

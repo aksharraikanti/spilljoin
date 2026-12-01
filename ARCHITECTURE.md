@@ -42,6 +42,12 @@ The CLI's --metrics option prints one JSON object on stderr after success.
 - spilled includes both automatic and forced partitioning.
 - scratch_written_bytes counts encoded CSV bytes across all partition writes,
   including repartitions. It excludes headers, file-system metadata and output.
+- scratch_read_bytes counts UTF-8 bytes in text lines delivered to the scratch
+  CSV parser, preserving CR/LF bytes. It includes initial partition checks,
+  partial checks before repartitioning, repartition reads, fallback build reads
+  and every probe rescan. Empty files add zero. Input/output files, text-buffer
+  read-ahead, filesystem blocks and cache traffic are excluded. Counting
+  re-encodes each consumed text line and adds CPU work, without retaining rows.
 - repartition_passes counts oversized partition pairs split with a new hash.
 - fallback_partitions counts partition pairs handled by chunk-and-rescan.
 - probe_passes counts complete probe scans, including empty partition scans and
@@ -53,6 +59,4 @@ The CLI's --metrics option prints one JSON object on stderr after success.
   Final staging unlink and CLI JSON serialization are outside the interval.
 
 These counters are per call. They expose algorithm choices and quota usage;
-they do not measure actual disk traffic, RSS or a hard memory limit. Logical
-scratch-read byte accounting and representative measured benchmark results
-remain release work.
+they do not measure actual disk traffic, RSS or a hard memory limit. Representative measured benchmark results remain release work.
