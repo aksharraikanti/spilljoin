@@ -34,9 +34,12 @@ See [ROADMAP.md](ROADMAP.md) for milestone progress and release criteria.
 
 Add --metrics to a join command to emit one JSON success record on stderr.
 The CSV output and Python API row-count return value are unchanged. Counters
-include chosen build side, spill use, output rows, scratch bytes written,
+include chosen build side, spill use, output rows, logical scratch bytes read and written,
 repartition and fallback counts, probe scans, peak estimated retained state,
-and elapsed join seconds. Failed commands emit an error without success metrics.
+and elapsed join seconds. Reads count UTF-8 bytes delivered to the scratch CSV
+parser, including partial scans and repeated passes; they exclude input and output
+files and buffering read-ahead. These counters do not measure physical disk I/O.
+Failed commands emit an error without success metrics.
 
 ```sh
 python3 -B -m spilljoin.demo

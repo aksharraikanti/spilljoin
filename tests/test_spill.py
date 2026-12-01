@@ -164,11 +164,11 @@ class SpillJoinTests(unittest.TestCase):
         original_probe = module._probe_file
         failed = []
 
-        def fail_probe(writer, path, key, index, build_is_left):
+        def fail_probe(writer, path, key, index, build_is_left, metrics):
             if index:
                 failed.append(True)
                 raise OSError('injected fallback read failure')
-            return original_probe(writer, path, key, index, build_is_left)
+            return original_probe(writer, path, key, index, build_is_left, metrics)
 
         with patch.object(module, '_probe_file', side_effect=fail_probe):
             with self.assertRaisesRegex(OSError, 'injected fallback read failure'):
