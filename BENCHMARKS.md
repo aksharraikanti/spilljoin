@@ -46,6 +46,54 @@ consumed line, so elapsed time includes this instrumentation cost. Neither field
 measures physical disk I/O or filesystem cache traffic. probe_passes is a scan
 counter, including empty scans; use scratch_read_bytes to quantify logical reads.
 
+## Larger streaming workloads
+
+The separate benchmark harness writes fixtures one row at a time and validates
+every output pair after sampling RSS. It retains one bit per expected key during
+verification, rather than materializing a reference join. Each input has N unique
+keys in a different rotated order. Values include Unicode, commas and newlines.
+The memory, forced and automatic cases use identical inputs and emit N rows.
+
+```sh
+python3 -B -m spilljoin.benchmark --rows 100000 --repeats 3 \
+  --memory-limit-mib 128 --spill-limit-mib 1 \
+  --revision FULL_40_CHARACTER_COMMIT_SHA \
+  --environment-note 'Record CPU model, physical RAM, filesystem and storage here' \
+  > streaming-results.json
+```
+
+Replace the revision and environment note with the actual source and machine
+details. Revision is caller-supplied metadata, not independently verified by the
+harness. The report also hashes join.py and benchmark.py to identify the code
+measured even when a commit is unavailable. TMPDIR can select a benchmark volume;
+record its filesystem and storage type in the note.
+
+The default workload is 100,000 rows per input, three fresh workers per case.
+The memory and forced cases both use a 128 MiB retained-state budget; automatic
+spill uses 1 MiB. Larger values are supported up to one million rows and ten
+repeats. Budgets must satisfy 1 <= spill < memory <= 4096 MiB. The harness fails
+if a memory run spills or an automatic run does not spill: adjust budgets for
+the selected size rather than mislabeling measurements. Peak RSS is sampled
+before the verifier's bitset and output reading. Fixture generation and streamed
+input hashing precede the join and are outside join timing; their process memory
+is included in lifetime peak RSS.
+
+Keep the complete JSON: it contains each sample's time, RSS, input byte sizes
+and SHA-256 digests, output byte size, build budget, output count and all operator
+metrics, including logical scratch reads and writes. It also reports Python,
+OS, architecture, processor description (when supplied by the platform), logical
+CPU count, source hashes, optional commit, and the environment note. Median,
+minimum and maximum time and RSS are summaries; the raw samples remain intact.
+
+These are warm-cache measurements of freshly written inputs. The harness does
+not drop OS caches or claim cold-storage throughput. Cases run in a fixed order,
+so repeat on an otherwise idle machine and report cache and order limitations.
+The unique-key workload isolates streaming and spill costs; use the separate
+hot-key demo for bounded fallback and quadratic output behavior. Small offline
+tests exercise the harness at 4,096 rows, reject incorrect outputs and invalid
+budgets, and check report semantics without timing thresholds. Those tests do
+not constitute the default 100,000-row measurement or release evidence.
+
 ## Release evidence still required
 
 No measured performance numbers are published in this change. The automated
