@@ -51,6 +51,14 @@
   in-memory zero reads and cleanup without publishing metrics after a read error.
   Counters describe bytes delivered to CSV parsing, excluding buffer read-ahead
   and physical disk traffic.
-- Remaining: representative streaming benchmark workloads, retained raw
-  measurements with interpretation, final release
-  evidence review and controller validation/tagging of v1.0.0.
+- A separate streaming benchmark harness generates identical unsorted unique-key
+  inputs without retaining them, compares memory, forced and automatic spill in
+  fresh workers, and verifies every output pair with a bitset after RSS sampling.
+  Raw reports include source/input hashes, byte sizes, budgets, time, RSS and
+  scratch counters, plus machine metadata and median/range summaries.
+  Offline tests cover the report, automatic path selection, exact verification
+  failure cases and invalid workload arguments. They use 4,096 rows; the documented
+  representative command uses 100,000 rows and three samples per case.
+- Remaining: execute representative workloads in the approved test environment,
+  retain raw measurements with machine/filesystem metadata and interpretation,
+  review final release evidence and validate/tag v1.0.0 through the controller.

@@ -51,3 +51,15 @@ memory, forced spill and hot-key fallback in fresh workers. It needs no packages
 or input downloads. See [BENCHMARKS.md](BENCHMARKS.md) for measurement semantics
 and remaining release evidence, and [ARCHITECTURE.md](ARCHITECTURE.md) for the
 algorithm, metrics contract, complexity and operational limits.
+
+For larger streaming measurements with exact output verification, run:
+
+```sh
+python3 -B -m spilljoin.benchmark --rows 100000 --repeats 3 > streaming-results.json
+```
+
+This compares memory, forced spill and automatic spill over identical unsorted
+inputs in fresh workers. It reports raw samples and time/RSS summaries. See
+[BENCHMARKS.md](BENCHMARKS.md) for source and machine metadata, budgets, cache
+conditions and interpretation. Representative measured results remain release
+work; the harness and its smaller correctness tests do not establish performance.
