@@ -59,4 +59,4 @@ The CLI's --metrics option prints one JSON object on stderr after success.
   Final staging unlink and CLI JSON serialization are outside the interval.
 
 These counters are per call. They expose algorithm choices and quota usage;
-they do not measure actual disk traffic, RSS or a hard memory limit. Representative measured benchmark results remain release work.
+they do not measure actual disk traffic, RSS or a hard memory limit. Measured memory, spill and skew results with their limits are retained in [BENCHMARKS.md](BENCHMARKS.md).

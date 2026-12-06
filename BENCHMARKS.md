@@ -94,15 +94,61 @@ tests exercise the harness at 4,096 rows, reject incorrect outputs and invalid
 budgets, and check report semantics without timing thresholds. Those tests do
 not constitute the default 100,000-row measurement or release evidence.
 
-## Release evidence still required
+## Measured results · December 6, 2026
 
-No measured performance numbers are published in this change. The automated
-demo tests verify correctness and report shape; they do not establish performance.
+These measurements use source commit `c2e3c3ee1db50f026a850fd898baca53d5e198e9`. Raw samples are in
+[streaming-results](benchmarks/results/2026-12-06-streaming.json) and
+[demo-results](benchmarks/results/2026-12-06-demo.json).
+[Environment and commands](benchmarks/results/2026-12-06-environment.json)
+records source hashes, exact argv, timestamps and canonical report SHA-256 digests.
 
-Before release, collect and retain raw results on a documented machine and
-filesystem, record the source commit, CPU, RAM, Python version, command, budgets,
-input sizes, output counts and cache conditions, and explain the measurements.
-Retain both logical scratch byte counters with the raw measurements and their
-semantics above. Include larger streaming workloads beyond this small
-demo and show the effect of the build budget on RSS, scratch traffic and time.
-Publish results and limitations without a machine-independent speed claim.
+The machine was an Apple M2 Pro with 10 logical CPUs and 16 GiB physical RAM,
+running macOS 27.2.1 on arm64. Temporary files used the internal APFS SSD.
+Python was 3.12.4. All samples ran in an offline macOS sandbox with private
+temporary files. Each fresh worker verified the complete expected output
+and scratch cleanup after sampling join time and peak RSS.
+
+### Streaming comparison
+
+Each run joined 100,000 rows per input into 100,000 output pairs. The inputs
+contained 7,177,790 and 7,277,794 encoded bytes, and output was 14,355,605 bytes.
+All nine runs used identical input hashes and passed exact pair verification.
+The table shows median measurements, with minimum and maximum in parentheses.
+
+| Strategy | Build budget | Join seconds | Peak RSS MiB | Logical scratch read / written bytes |
+| --- | --- | --- | --- | --- |
+| Memory | 128 MiB | 0.362 (0.347–0.390) | 70.64 (69.27–70.78) | 0 / 0 |
+| Forced spill | 128 MiB | 0.874 (0.867–0.891) | 31.03 (27.67–31.22) | 14,455,560 / 14,455,560 |
+| Automatic spill | 1 MiB | 2.404 (2.152–2.456) | 31.39 (31.03–32.25) | 28,707,742 / 24,051,334 |
+
+The memory path retained an estimated 67,911,120 bytes of build state. Forced
+partitioning reduced that estimate to 1,113,040 bytes and used 64 probe passes.
+At the 1 MiB automatic budget, some partitions were still oversized, resulting
+in 42 repartitions and 2,710 probe passes, including empty scans. This added
+scratch traffic and elapsed time. The 1 MiB budget constrains retained build
+state, while the process still uses memory for Python, CSV parsing and buffers.
+
+### Hot-key fallback
+
+The demo used 256 rows per input and five fresh workers per case. Every skew
+run verified all 65,536 duplicate pairs. Median skew join time was 0.095
+seconds and median peak RSS was 23.89 MiB. Each used a 1,500-byte build
+budget, retained 1,380 estimated bytes, performed two repartitions and one
+fallback partition, and counted 565,646 scratch-read and 30,828 scratch-written
+bytes. This demonstrates termination and complete many-to-many output for the
+chosen fixture. Its output volume differs from the unique-key workload.
+
+### Measurement limits
+
+These are warm-cache samples with freshly generated inputs and a fixed case
+order. The streaming comparison has three samples per strategy and the demo
+has five. There was no separate warm-up or cold-cache control. Runtime load,
+Python allocation and cache state can affect the values. RSS is a process
+lifetime peak sampled after the join, so it includes imports and input
+generation. Logical scratch bytes exclude physical storage and cache traffic.
+The measurements cover one machine and these generated workloads. They support
+the observed memory/time/I/O tradeoff without establishing a general speed claim.
+
+The raw reports are evidence for this source revision. Documentation and results
+can change in later commits while the measured source hashes remain available.
+Final release validation, merged-tree tests and tagging remain controller steps.

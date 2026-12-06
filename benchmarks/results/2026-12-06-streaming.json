@@ -1,0 +1,334 @@
+{
+  "cache_conditions": "freshly written inputs; caches not dropped",
+  "environment_note": "{\"architecture\": \"arm64\", \"cpu\": \"Apple M2 Pro\", \"filesystem\": \"apfs\", \"logical_cpus\": 10, \"measurement_environment\": \"macOS sandbox-exec; private temporary directory on the system data volume\", \"os\": \"macOS-27.2.1-arm64-arm-64bit\", \"physical_ram_bytes\": 17179869184, \"solid_state\": true, \"storage_bus\": \"Apple Fabric\"}",
+  "logical_cpus": 10,
+  "machine": "arm64",
+  "platform": "macOS-27.2.1-arm64-64bit",
+  "processor": "",
+  "python": "3.12.4 (v3.12.4:8e8a4baf65, Jun  6 2024, 17:33:18) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "results": [
+    {
+      "build_limit_bytes": 134217728,
+      "case": "memory",
+      "inputs": {
+        "left": {
+          "bytes": 7177790,
+          "sha256": "681744ed62f997b6c406b34de0eb2b9c6b7fa71ecfe1cea55230c171cf19743f"
+        },
+        "right": {
+          "bytes": 7277794,
+          "sha256": "3f442d7332cb72673cccd7edaf1701a6f8c2a929395efcb82e836a9b97ec09d0"
+        }
+      },
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.3469095839827787,
+        "fallback_partitions": 0,
+        "output_rows": 100000,
+        "probe_passes": 1,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 67911120,
+        "scratch_read_bytes": 0,
+        "scratch_written_bytes": 0,
+        "spilled": false
+      },
+      "output_bytes": 14355605,
+      "peak_rss_bytes": 74219520,
+      "repeat": 1,
+      "rows_per_input": 100000,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 134217728,
+      "case": "forced",
+      "inputs": {
+        "left": {
+          "bytes": 7177790,
+          "sha256": "681744ed62f997b6c406b34de0eb2b9c6b7fa71ecfe1cea55230c171cf19743f"
+        },
+        "right": {
+          "bytes": 7277794,
+          "sha256": "3f442d7332cb72673cccd7edaf1701a6f8c2a929395efcb82e836a9b97ec09d0"
+        }
+      },
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.8736555409850553,
+        "fallback_partitions": 0,
+        "output_rows": 100000,
+        "probe_passes": 64,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 1113040,
+        "scratch_read_bytes": 14455560,
+        "scratch_written_bytes": 14455560,
+        "spilled": true
+      },
+      "output_bytes": 14355605,
+      "peak_rss_bytes": 32538624,
+      "repeat": 1,
+      "rows_per_input": 100000,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 1048576,
+      "case": "automatic",
+      "inputs": {
+        "left": {
+          "bytes": 7177790,
+          "sha256": "681744ed62f997b6c406b34de0eb2b9c6b7fa71ecfe1cea55230c171cf19743f"
+        },
+        "right": {
+          "bytes": 7277794,
+          "sha256": "3f442d7332cb72673cccd7edaf1701a6f8c2a929395efcb82e836a9b97ec09d0"
+        }
+      },
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 2.4556464169872925,
+        "fallback_partitions": 0,
+        "output_rows": 100000,
+        "probe_passes": 2710,
+        "repartition_passes": 42,
+        "retained_peak_bytes": 1048576,
+        "scratch_read_bytes": 28707742,
+        "scratch_written_bytes": 24051334,
+        "spilled": true
+      },
+      "output_bytes": 14355605,
+      "peak_rss_bytes": 32915456,
+      "repeat": 1,
+      "rows_per_input": 100000,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 134217728,
+      "case": "memory",
+      "inputs": {
+        "left": {
+          "bytes": 7177790,
+          "sha256": "681744ed62f997b6c406b34de0eb2b9c6b7fa71ecfe1cea55230c171cf19743f"
+        },
+        "right": {
+          "bytes": 7277794,
+          "sha256": "3f442d7332cb72673cccd7edaf1701a6f8c2a929395efcb82e836a9b97ec09d0"
+        }
+      },
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.36243829102022573,
+        "fallback_partitions": 0,
+        "output_rows": 100000,
+        "probe_passes": 1,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 67911120,
+        "scratch_read_bytes": 0,
+        "scratch_written_bytes": 0,
+        "spilled": false
+      },
+      "output_bytes": 14355605,
+      "peak_rss_bytes": 74072064,
+      "repeat": 2,
+      "rows_per_input": 100000,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 134217728,
+      "case": "forced",
+      "inputs": {
+        "left": {
+          "bytes": 7177790,
+          "sha256": "681744ed62f997b6c406b34de0eb2b9c6b7fa71ecfe1cea55230c171cf19743f"
+        },
+        "right": {
+          "bytes": 7277794,
+          "sha256": "3f442d7332cb72673cccd7edaf1701a6f8c2a929395efcb82e836a9b97ec09d0"
+        }
+      },
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.8667404169973452,
+        "fallback_partitions": 0,
+        "output_rows": 100000,
+        "probe_passes": 64,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 1113040,
+        "scratch_read_bytes": 14455560,
+        "scratch_written_bytes": 14455560,
+        "spilled": true
+      },
+      "output_bytes": 14355605,
+      "peak_rss_bytes": 32735232,
+      "repeat": 2,
+      "rows_per_input": 100000,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 1048576,
+      "case": "automatic",
+      "inputs": {
+        "left": {
+          "bytes": 7177790,
+          "sha256": "681744ed62f997b6c406b34de0eb2b9c6b7fa71ecfe1cea55230c171cf19743f"
+        },
+        "right": {
+          "bytes": 7277794,
+          "sha256": "3f442d7332cb72673cccd7edaf1701a6f8c2a929395efcb82e836a9b97ec09d0"
+        }
+      },
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 2.403985582990572,
+        "fallback_partitions": 0,
+        "output_rows": 100000,
+        "probe_passes": 2710,
+        "repartition_passes": 42,
+        "retained_peak_bytes": 1048576,
+        "scratch_read_bytes": 28707742,
+        "scratch_written_bytes": 24051334,
+        "spilled": true
+      },
+      "output_bytes": 14355605,
+      "peak_rss_bytes": 32538624,
+      "repeat": 2,
+      "rows_per_input": 100000,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 134217728,
+      "case": "memory",
+      "inputs": {
+        "left": {
+          "bytes": 7177790,
+          "sha256": "681744ed62f997b6c406b34de0eb2b9c6b7fa71ecfe1cea55230c171cf19743f"
+        },
+        "right": {
+          "bytes": 7277794,
+          "sha256": "3f442d7332cb72673cccd7edaf1701a6f8c2a929395efcb82e836a9b97ec09d0"
+        }
+      },
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.3896247090015095,
+        "fallback_partitions": 0,
+        "output_rows": 100000,
+        "probe_passes": 1,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 67911120,
+        "scratch_read_bytes": 0,
+        "scratch_written_bytes": 0,
+        "spilled": false
+      },
+      "output_bytes": 14355605,
+      "peak_rss_bytes": 72630272,
+      "repeat": 3,
+      "rows_per_input": 100000,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 134217728,
+      "case": "forced",
+      "inputs": {
+        "left": {
+          "bytes": 7177790,
+          "sha256": "681744ed62f997b6c406b34de0eb2b9c6b7fa71ecfe1cea55230c171cf19743f"
+        },
+        "right": {
+          "bytes": 7277794,
+          "sha256": "3f442d7332cb72673cccd7edaf1701a6f8c2a929395efcb82e836a9b97ec09d0"
+        }
+      },
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.8913464579964057,
+        "fallback_partitions": 0,
+        "output_rows": 100000,
+        "probe_passes": 64,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 1113040,
+        "scratch_read_bytes": 14455560,
+        "scratch_written_bytes": 14455560,
+        "spilled": true
+      },
+      "output_bytes": 14355605,
+      "peak_rss_bytes": 29016064,
+      "repeat": 3,
+      "rows_per_input": 100000,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 1048576,
+      "case": "automatic",
+      "inputs": {
+        "left": {
+          "bytes": 7177790,
+          "sha256": "681744ed62f997b6c406b34de0eb2b9c6b7fa71ecfe1cea55230c171cf19743f"
+        },
+        "right": {
+          "bytes": 7277794,
+          "sha256": "3f442d7332cb72673cccd7edaf1701a6f8c2a929395efcb82e836a9b97ec09d0"
+        }
+      },
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 2.1523172500019427,
+        "fallback_partitions": 0,
+        "output_rows": 100000,
+        "probe_passes": 2710,
+        "repartition_passes": 42,
+        "retained_peak_bytes": 1048576,
+        "scratch_read_bytes": 28707742,
+        "scratch_written_bytes": 24051334,
+        "spilled": true
+      },
+      "output_bytes": 14355605,
+      "peak_rss_bytes": 33816576,
+      "repeat": 3,
+      "rows_per_input": 100000,
+      "verified": true
+    }
+  ],
+  "revision": "c2e3c3ee1db50f026a850fd898baca53d5e198e9",
+  "schema_version": 1,
+  "source_sha256": {
+    "benchmark.py": "4f0e2a84a7bc1fd5a92c480bfbba9f55282dcc912ddba366dadd46c37d369167",
+    "join.py": "e17b54a36f04922d3754e778cd56e2b9cc5e2dcdcecb3f2e96e7296a24e45f7c"
+  },
+  "summary": {
+    "automatic": {
+      "elapsed_seconds": {
+        "max": 2.4556464169872925,
+        "median": 2.403985582990572,
+        "min": 2.1523172500019427
+      },
+      "peak_rss_bytes": {
+        "max": 33816576,
+        "median": 32915456,
+        "min": 32538624
+      }
+    },
+    "forced": {
+      "elapsed_seconds": {
+        "max": 0.8913464579964057,
+        "median": 0.8736555409850553,
+        "min": 0.8667404169973452
+      },
+      "peak_rss_bytes": {
+        "max": 32735232,
+        "median": 32538624,
+        "min": 29016064
+      }
+    },
+    "memory": {
+      "elapsed_seconds": {
+        "max": 0.3896247090015095,
+        "median": 0.36243829102022573,
+        "min": 0.3469095839827787
+      },
+      "peak_rss_bytes": {
+        "max": 74219520,
+        "median": 74072064,
+        "min": 72630272
+      }
+    }
+  }
+}
