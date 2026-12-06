@@ -1,0 +1,57 @@
+{
+  "environment": {
+    "architecture": "arm64",
+    "cpu": "Apple M2 Pro",
+    "filesystem": "apfs",
+    "logical_cpus": 10,
+    "measurement_environment": "macOS sandbox-exec; private temporary directory on the system data volume",
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "physical_ram_bytes": 17179869184,
+    "solid_state": true,
+    "storage_bus": "Apple Fabric"
+  },
+  "profiles": {
+    "demo-v1": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "spilljoin.demo",
+        "--rows",
+        "256",
+        "--repeats",
+        "5"
+      ],
+      "recorded_at": "2026-12-06T16:34:40.036198+00:00",
+      "report_sha256": "ba12a9c03a96767f17d26d0e0fbcb38db6ab8081e354db620034c857bf1eb1f9"
+    },
+    "streaming-v1": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "spilljoin.benchmark",
+        "--rows",
+        "100000",
+        "--repeats",
+        "3",
+        "--memory-limit-mib",
+        "128",
+        "--spill-limit-mib",
+        "1",
+        "--revision",
+        "c2e3c3ee1db50f026a850fd898baca53d5e198e9",
+        "--environment-note",
+        "{\"architecture\": \"arm64\", \"cpu\": \"Apple M2 Pro\", \"filesystem\": \"apfs\", \"logical_cpus\": 10, \"measurement_environment\": \"macOS sandbox-exec; private temporary directory on the system data volume\", \"os\": \"macOS-27.2.1-arm64-arm-64bit\", \"physical_ram_bytes\": 17179869184, \"solid_state\": true, \"storage_bus\": \"Apple Fabric\"}"
+      ],
+      "recorded_at": "2026-12-06T16:34:24.232833+00:00",
+      "report_sha256": "a66a8d2aba1b8a34db58add4088c503caa4133831021aa96b5048f8f0d3d854e"
+    }
+  },
+  "revision": "c2e3c3ee1db50f026a850fd898baca53d5e198e9",
+  "source_sha256": {
+    "benchmark.py": "4f0e2a84a7bc1fd5a92c480bfbba9f55282dcc912ddba366dadd46c37d369167",
+    "demo.py": "ae76501b5f4371f8b8d1f5391f0b93254bb443f668218f527dc82be33d07defa",
+    "join.py": "e17b54a36f04922d3754e778cd56e2b9cc5e2dcdcecb3f2e96e7296a24e45f7c"
+  }
+}

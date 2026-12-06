@@ -59,6 +59,9 @@
   Offline tests cover the report, automatic path selection, exact verification
   failure cases and invalid workload arguments. They use 4,096 rows; the documented
   representative command uses 100,000 rows and three samples per case.
-- Remaining: execute representative workloads in the approved test environment,
-  retain raw measurements with machine/filesystem metadata and interpretation,
-  review final release evidence and validate/tag v1.0.0 through the controller.
+- Representative benchmark reports for source c2e3c3ee1db50f026a850fd898baca53d5e198e9
+  are retained under benchmarks/results. Nine 100,000-row streaming runs and
+  15 demo runs passed complete output verification in the offline sandbox.
+  BENCHMARKS.md records memory, time and logical scratch traffic with machine
+  metadata and measurement limits.
+- Remaining: review final release evidence and validate/tag v1.0.0 through the controller.

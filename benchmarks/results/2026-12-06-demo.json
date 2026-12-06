@@ -1,0 +1,308 @@
+{
+  "machine": "arm64",
+  "platform": "macOS-27.2.1-arm64-64bit",
+  "python": "3.12.4 (v3.12.4:8e8a4baf65, Jun  6 2024, 17:33:18) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "results": [
+    {
+      "build_limit_bytes": 8388608,
+      "case": "memory",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.0009966250217985362,
+        "fallback_partitions": 0,
+        "output_rows": 256,
+        "probe_passes": 1,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 116880,
+        "scratch_read_bytes": 0,
+        "scratch_written_bytes": 0,
+        "spilled": false
+      },
+      "peak_rss_bytes": 25231360,
+      "repeat": 1,
+      "rows_per_input": 256,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 8388608,
+      "case": "forced",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.0196715000201948,
+        "fallback_partitions": 0,
+        "output_rows": 256,
+        "probe_passes": 64,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 4568,
+        "scratch_read_bytes": 10056,
+        "scratch_written_bytes": 10056,
+        "spilled": true
+      },
+      "peak_rss_bytes": 24166400,
+      "repeat": 1,
+      "rows_per_input": 256,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 1500,
+      "case": "skew",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.09864179202122614,
+        "fallback_partitions": 1,
+        "output_rows": 65536,
+        "probe_passes": 275,
+        "repartition_passes": 2,
+        "retained_peak_bytes": 1380,
+        "scratch_read_bytes": 565646,
+        "scratch_written_bytes": 30828,
+        "spilled": true
+      },
+      "peak_rss_bytes": 25657344,
+      "repeat": 1,
+      "rows_per_input": 256,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 8388608,
+      "case": "memory",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.0014194579853210598,
+        "fallback_partitions": 0,
+        "output_rows": 256,
+        "probe_passes": 1,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 116880,
+        "scratch_read_bytes": 0,
+        "scratch_written_bytes": 0,
+        "spilled": false
+      },
+      "peak_rss_bytes": 24444928,
+      "repeat": 2,
+      "rows_per_input": 256,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 8388608,
+      "case": "forced",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.021017582999775186,
+        "fallback_partitions": 0,
+        "output_rows": 256,
+        "probe_passes": 64,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 4568,
+        "scratch_read_bytes": 10056,
+        "scratch_written_bytes": 10056,
+        "spilled": true
+      },
+      "peak_rss_bytes": 24952832,
+      "repeat": 2,
+      "rows_per_input": 256,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 1500,
+      "case": "skew",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.09486433301935904,
+        "fallback_partitions": 1,
+        "output_rows": 65536,
+        "probe_passes": 275,
+        "repartition_passes": 2,
+        "retained_peak_bytes": 1380,
+        "scratch_read_bytes": 565646,
+        "scratch_written_bytes": 30828,
+        "spilled": true
+      },
+      "peak_rss_bytes": 24936448,
+      "repeat": 2,
+      "rows_per_input": 256,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 8388608,
+      "case": "memory",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.0009180830093100667,
+        "fallback_partitions": 0,
+        "output_rows": 256,
+        "probe_passes": 1,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 116880,
+        "scratch_read_bytes": 0,
+        "scratch_written_bytes": 0,
+        "spilled": false
+      },
+      "peak_rss_bytes": 24379392,
+      "repeat": 3,
+      "rows_per_input": 256,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 8388608,
+      "case": "forced",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.020928915997501463,
+        "fallback_partitions": 0,
+        "output_rows": 256,
+        "probe_passes": 64,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 4568,
+        "scratch_read_bytes": 10056,
+        "scratch_written_bytes": 10056,
+        "spilled": true
+      },
+      "peak_rss_bytes": 24428544,
+      "repeat": 3,
+      "rows_per_input": 256,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 1500,
+      "case": "skew",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.09537262498633936,
+        "fallback_partitions": 1,
+        "output_rows": 65536,
+        "probe_passes": 275,
+        "repartition_passes": 2,
+        "retained_peak_bytes": 1380,
+        "scratch_read_bytes": 565646,
+        "scratch_written_bytes": 30828,
+        "spilled": true
+      },
+      "peak_rss_bytes": 24412160,
+      "repeat": 3,
+      "rows_per_input": 256,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 8388608,
+      "case": "memory",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.0008744999940972775,
+        "fallback_partitions": 0,
+        "output_rows": 256,
+        "probe_passes": 1,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 116880,
+        "scratch_read_bytes": 0,
+        "scratch_written_bytes": 0,
+        "spilled": false
+      },
+      "peak_rss_bytes": 23740416,
+      "repeat": 4,
+      "rows_per_input": 256,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 8388608,
+      "case": "forced",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.030942499986849725,
+        "fallback_partitions": 0,
+        "output_rows": 256,
+        "probe_passes": 64,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 4568,
+        "scratch_read_bytes": 10056,
+        "scratch_written_bytes": 10056,
+        "spilled": true
+      },
+      "peak_rss_bytes": 25051136,
+      "repeat": 4,
+      "rows_per_input": 256,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 1500,
+      "case": "skew",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.09298808299354278,
+        "fallback_partitions": 1,
+        "output_rows": 65536,
+        "probe_passes": 275,
+        "repartition_passes": 2,
+        "retained_peak_bytes": 1380,
+        "scratch_read_bytes": 565646,
+        "scratch_written_bytes": 30828,
+        "spilled": true
+      },
+      "peak_rss_bytes": 25346048,
+      "repeat": 4,
+      "rows_per_input": 256,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 8388608,
+      "case": "memory",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.0008880000095814466,
+        "fallback_partitions": 0,
+        "output_rows": 256,
+        "probe_passes": 1,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 116880,
+        "scratch_read_bytes": 0,
+        "scratch_written_bytes": 0,
+        "spilled": false
+      },
+      "peak_rss_bytes": 23756800,
+      "repeat": 5,
+      "rows_per_input": 256,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 8388608,
+      "case": "forced",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.022833499999251217,
+        "fallback_partitions": 0,
+        "output_rows": 256,
+        "probe_passes": 64,
+        "repartition_passes": 0,
+        "retained_peak_bytes": 4568,
+        "scratch_read_bytes": 10056,
+        "scratch_written_bytes": 10056,
+        "spilled": true
+      },
+      "peak_rss_bytes": 24166400,
+      "repeat": 5,
+      "rows_per_input": 256,
+      "verified": true
+    },
+    {
+      "build_limit_bytes": 1500,
+      "case": "skew",
+      "metrics": {
+        "build_side": "left",
+        "elapsed_seconds": 0.09539962498820387,
+        "fallback_partitions": 1,
+        "output_rows": 65536,
+        "probe_passes": 275,
+        "repartition_passes": 2,
+        "retained_peak_bytes": 1380,
+        "scratch_read_bytes": 565646,
+        "scratch_written_bytes": 30828,
+        "spilled": true
+      },
+      "peak_rss_bytes": 25051136,
+      "repeat": 5,
+      "rows_per_input": 256,
+      "verified": true
+    }
+  ],
+  "schema_version": 1
+}
