@@ -44,7 +44,8 @@
   multisets and cleanup are verified after measurement. The offline suite
   executes this entry point.
 - Architecture and benchmark protocol document costs, atomicity, memory and
-  measurement limits. No measured benchmark results or release are claimed.
+  measurement limits. Measured results are recorded below; publication of the
+  release remains gated by controller validation.
 - Logical scratch-read accounting covers partial build checks, repartition reads,
   fallback build scans and repeated probe scans. Exact-byte tests cover Unicode,
   quoted multiline fields, both build choices, forced and automatic hot-key spill,
@@ -64,4 +65,42 @@
   15 demo runs passed complete output verification in the offline sandbox.
   BENCHMARKS.md records memory, time and logical scratch traffic with machine
   metadata and measurement limits.
-- Remaining: review final release evidence and validate/tag v1.0.0 through the controller.
+- Final release evidence has been reviewed below. Remaining: the controller must
+  pass the release patch through sandbox tests, required hosted CI, exact-head
+  merge and merged-tree tests before publishing v1.0.0. The final milestone stays
+  open here until those gates complete; the controller registry and release tag
+  record the final publication outcome.
+
+
+## v1.0.0 release review · December 7, 2026
+
+- Functionality: join.py implements named string-key inner joins, duplicate
+  multiplicity, streaming probe/output, budget-triggered and forced spill,
+  two depth-specific repartitions and bounded chunk-and-rescan fallback.
+- Correctness and failures: test_join.py, test_spill.py and test_metrics.py
+  cover full seeded output multisets in both build orientations, Unicode and
+  multiline CSV, hot keys, exact quota boundaries, oversized rows, malformed
+  inputs, injected scratch reads/writes, cleanup and output preservation.
+- Architecture: ARCHITECTURE.md documents retained-state estimates, hash
+  partitioning, fallback complexity, cumulative scratch quotas and hard-link
+  publication. RSS, transient buffers, physical I/O, crash durability and
+  unbounded output/time are explicitly outside the guarantees.
+- Reproducibility: README.md and BENCHMARKS.md provide standard-library-only
+  checkout commands for Python 3.9+ on macOS/Linux. CI runs the offline suite
+  on Ubuntu; the controller runs the snapshot in the offline macOS sandbox.
+- Demonstration: the retained demo report has five fresh workers for each of
+  memory, forced and skew cases at 256 rows per input. Each skew sample verifies
+  all 65,536 duplicate pairs and exercises two repartitions and one fallback.
+- Measurements: the retained streaming report has three samples per strategy
+  at 100,000 rows per input with exact pair verification. Raw time, peak RSS,
+  logical scratch bytes, source hashes and environment are published. Source
+  SHA-256 values for join.py, benchmark.py and demo.py still match the measured
+  revision; both canonical report digests match the environment record.
+- Defect review: no release-blocking defect was identified in this review.
+  Known operational and measurement limits remain documented, including
+  unchanged inputs, hard-link support, cleanup after handled errors rather than
+  abrupt termination, warm caches and single-machine performance evidence.
+- Version: package metadata and CLI version advance together to 1.0.0. The
+  public v1.0.0 tag was absent at review time. Tests, CI, merged-tree validation
+  and immutable tag publication are mandatory controller gates, not claimed
+  completed by this source patch.

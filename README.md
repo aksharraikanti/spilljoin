@@ -49,7 +49,7 @@ python3 -B -m spilljoin.demo --rows 256 --repeats 5 > demo-results.json
 The demo generates inputs, verifies complete output multisets and exercises
 memory, forced spill and hot-key fallback in fresh workers. It needs no packages
 or input downloads. See [BENCHMARKS.md](BENCHMARKS.md) for measurement semantics
-and remaining release evidence, and [ARCHITECTURE.md](ARCHITECTURE.md) for the
+and release evidence, and [ARCHITECTURE.md](ARCHITECTURE.md) for the
 algorithm, metrics contract, complexity and operational limits.
 
 For larger streaming measurements with exact output verification, run:
@@ -61,5 +61,7 @@ python3 -B -m spilljoin.benchmark --rows 100000 --repeats 3 > streaming-results.
 This compares memory, forced spill and automatic spill over identical unsorted
 inputs in fresh workers. It reports raw samples and time/RSS summaries. See
 [BENCHMARKS.md](BENCHMARKS.md) for source and machine metadata, budgets, cache
-conditions and interpretation. Representative measured results remain release
-work; the harness and its smaller correctness tests do not establish performance.
+conditions and interpretation. Published raw results cover nine 100,000-row
+streaming samples and fifteen demo samples, including hot-key fallback. These
+measurements describe one machine and generated workloads; the smaller offline
+tests check correctness without imposing performance thresholds.
